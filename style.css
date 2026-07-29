@@ -1,0 +1,11 @@
+/*
+Theme Name: MyPortfolio
+Author: tomoakiyagi
+Version: 1.0
+Description: 私のportfolioサイトです。
+*/
+
+/* サイト全体の基本フォントをPlus Jakarta Sansに統一(読み込み自体はfunctions.phpで設定) */
+body {
+	font-family: 'Plus Jakarta Sans', sans-serif;
+}
