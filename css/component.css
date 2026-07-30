@@ -1,0 +1,222 @@
+/*
+  component.css
+  サイト全体で使い回すパーツ(ヘッダー・フッター・ナビゲーション・ボタン・カードなど)のスタイルをまとめるファイル。
+  特定のページ専用ではなく、複数のテンプレートで共通して使うコンポーネントをここに書く。
+*/
+
+/* ===== サイトロゴ(ヘッダー) ここから ===== */
+/* 不要になった場合はこのブロックとheader.php内のimgタグを削除すればOK */
+.site-title-logo {
+  max-width: 200px;
+  width: 100%;
+  height: auto;
+}
+/* ===== サイトロゴ ここまで ===== */
+
+/* ===== グローバルナビゲーション ここから ===== */
+/* 不要になった場合はこのブロックとheader.php内の該当箇所・js/common.jsを削除すればOK */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 0 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: transparent;
+}
+
+@media (max-width: 768px) {
+  .site-main {
+    padding-top: 50px;
+  }
+
+  /* モバイルはヘッダー背景を白のまま維持(PCのみ透明にするため) */
+  .site-header {
+    background: #fff;
+  }
+}
+
+/* PC: 横並びメニュー */
+.global-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.global-nav-list a {
+  font-weight: bold;
+}
+
+/* PC限定: liとaにナビの高さいっぱいの領域を持たせ、クリックできる範囲を広げる */
+/* (モバイルはフルスクリーンの縦積みメニューのため、height:100%を当てると崩れるのでPCのみに限定) */
+@media (min-width: 769px) {
+  .global-nav-list li {
+    height: 100%;
+  }
+
+  .global-nav-list a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 4px;
+  }
+}
+
+/* ハンバーガーボタン(PCでは非表示) */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* 3本線それぞれの位置を絶対配置で固定し、X変形時に中心で確実に交差するようにする */
+.nav-toggle span {
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #111;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    top 0.3s ease;
+}
+
+/* スマホ: ハンバーガーメニュー + フルスクリーンナビ */
+@media (max-width: 768px) {
+  .site-header {
+    min-height: 50px;
+    padding: 0 10px;
+  }
+
+  .nav-toggle {
+    display: block;
+    position: fixed;
+    top: 17px; /* ヘッダー高さ50pxに対してアイコン(高さ16px)を上下中央配置 */
+    right: 30px;
+    width: 22px;
+    height: 16px;
+    z-index: 1001;
+  }
+
+  .nav-toggle span:nth-child(1) {
+    top: 0;
+  }
+
+  .nav-toggle span:nth-child(2) {
+    top: 7px;
+  }
+
+  .nav-toggle span:nth-child(3) {
+    top: 14px;
+  }
+
+  /* ハンバーガー→バツ(X)への変形。2本を同じ位置に揃えてから回転させ、中心で交差させる */
+  .nav-toggle.is-active span:nth-child(1) {
+    top: 7px;
+    transform: rotate(45deg);
+  }
+
+  .nav-toggle.is-active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle.is-active span:nth-child(3) {
+    top: 7px;
+    transform: rotate(-45deg);
+  }
+
+  .global-nav-list {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 70px;
+    background: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-100%);
+    /* 閉じる時はvisibilityの切り替えを0.4s遅らせ、アニメーションが終わってから非表示にする */
+    transition:
+      transform 0.4s ease,
+      opacity 0.4s ease,
+      visibility 0s linear 0.4s;
+  }
+
+  .global-nav-list.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    /* 開く時はvisibilityを即座に切り替えて表示する */
+    transition:
+      transform 0.4s ease,
+      opacity 0.4s ease,
+      visibility 0s linear 0s;
+  }
+
+  .global-nav-list li {
+    text-align: center;
+  }
+
+  .global-nav-list li a {
+    display: block;
+    padding: 20px 0;
+    border-bottom: 1px solid #111;
+  }
+
+  /* 最後の項目にはborder-bottomなし */
+  .global-nav-list li:last-child a {
+    border-bottom: none;
+  }
+}
+/* ===== グローバルナビゲーション ここまで ===== */
+
+/* ===== PC: スクロールでヘッダー配色を切り替え ここから ===== */
+/* 不要になった場合はこのブロックとjs/common.js内の該当ブロックを削除すればOK */
+@media (min-width: 769px) {
+  .site-header {
+    transition: background-color 0.4s ease;
+  }
+
+  .global-nav-list a {
+    color: #fff;
+    transition: color 0.4s ease;
+  }
+
+  /* .site-headerのpadding(右20px)を打ち消す分だけ右にはみ出させ、内側にpadding-rightを入れ直すことで、
+     テキストの位置は変えずにborderの右端だけ画面右端に届かせる */
+  .global-nav-list {
+    height: 100%;
+    box-sizing: border-box;
+    margin-right: -20px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #fff;
+    transition: border-color 0.4s ease;
+  }
+
+  /* メインビジュアルを通過したらjs/common.jsが付与するクラス */
+  .site-header.is-scrolled {
+    background-color: #fff;
+  }
+
+  .site-header.is-scrolled .global-nav-list {
+    border-color: transparent;
+  }
+
+  .site-header.is-scrolled .global-nav-list a {
+    color: #111;
+  }
+}
+/* ===== PC: スクロールでヘッダー配色を切り替え ここまで ===== */

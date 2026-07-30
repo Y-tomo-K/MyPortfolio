@@ -16,21 +16,29 @@
 		<?php if ( has_custom_logo() ) : ?>
 			<?php the_custom_logo(); ?>
 		<?php else : ?>
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-title"><?php bloginfo( 'name' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-title">
+				<img src="<?php echo esc_url( get_template_directory_uri() . '/image/my_icon_g.png' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="site-title-logo">
+			</a>
 		<?php endif; ?>
 	</div>
 
-	<nav class="main-navigation">
-		<?php
-		wp_nav_menu(
-			array(
-				'theme_location' => 'primary',
-				'menu_id'        => 'primary-menu',
-				'fallback_cb'    => false,
-			)
-		);
-		?>
+	<!-- ===== グローバルナビゲーション ここから ===== -->
+	<!-- 不要になった場合はこのブロック・css/component.css内の該当箇所・js/common.jsを削除すればOK -->
+	<nav class="global-nav">
+		<ul class="global-nav-list">
+			<li><a href="<?php echo esc_url( get_post_type_archive_link( 'works' ) ); ?>">制作実績</a></li>
+			<li><a href="<?php echo esc_url( home_url( '/skill/' ) ); ?>">スキル</a></li>
+			<li><a href="<?php echo esc_url( home_url( '/profile/' ) ); ?>">プロフィール</a></li>
+			<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">お問い合わせ</a></li>
+		</ul>
+
+		<button type="button" class="nav-toggle" aria-label="メニューの開閉" aria-expanded="false">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
 	</nav>
+	<!-- ===== グローバルナビゲーション ここまで ===== -->
 </header>
 
 <main class="site-main">

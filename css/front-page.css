@@ -1,0 +1,36 @@
+/*
+  front-page.css
+  front-page.php(トップページ)専用のスタイルをまとめるファイル。
+  ヒーローセクションやWorks抜粋セクションなど、トップページにしか出てこない要素をここに書く。
+*/
+
+/* ===== メインビジュアルスライダー(Swiper fadeエフェクト) ここから ===== */
+/* 不要になった場合はこのブロックとfront-page.php内の<!-- メインビジュアルスライダー -->を削除すればOK */
+.mv-slider {
+	width: 100%;
+	height: 100vh;
+}
+
+.mv-swiper {
+	width: 100%;
+	height: 100%;
+}
+
+.mv-swiper .swiper-slide {
+	width: 100%;
+	height: 100%;
+}
+
+.mv-swiper .swiper-slide img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* スマホサイズ(〜768px)ではビジュアルを少し短くして縦スクロールしやすくする */
+@media (max-width: 768px) {
+	.mv-slider {
+		height: 60vh;
+	}
+}
+/* ===== メインビジュアルスライダー ここまで ===== */
