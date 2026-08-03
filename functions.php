@@ -1,12 +1,21 @@
 <?php
+// テーマ内ファイルの更新日時をバージョン番号として返す(編集のたびにキャッシュを自動的に破棄させるため)
+// 以前はwp_get_theme()->get('Version')固定だったため、CSS/JSを編集してもURLが変わらずブラウザキャッシュが残ってしまっていた
+function myportfolio_asset_version( $relative_path ) {
+	$full_path = get_template_directory() . $relative_path;
+	return file_exists( $full_path ) ? filemtime( $full_path ) : '1.0.0';
+}
+
 // リセットCSS・Google Fonts(Plus Jakarta Sans)・テーマ本体のstyle.cssを読み込む
 function myportfolio_enqueue_styles() {
+	$theme_uri = get_template_directory_uri();
+
 	// リセットCSS(最初に読み込む)
 	wp_enqueue_style(
 		'myportfolio-reset',
-		get_template_directory_uri() . '/css/reset.css',
+		$theme_uri . '/css/reset.css',
 		array(),
-		wp_get_theme()->get( 'Version' )
+		myportfolio_asset_version( '/css/reset.css' )
 	);
 	// Google FontsからPlus Jakarta Sansを読み込み(ウェイト400〜800、display=swapで読み込み中のちらつきを軽減)
 	wp_enqueue_style(
@@ -20,24 +29,24 @@ function myportfolio_enqueue_styles() {
 		'myportfolio-style',
 		get_stylesheet_uri(),
 		array( 'myportfolio-reset', 'myportfolio-google-fonts' ),
-		wp_get_theme()->get( 'Version' )
+		myportfolio_asset_version( '/style.css' )
 	);
 
 	// 共通コンポーネント(ヘッダー・フッター・ボタンなど)のスタイル(全ページで読み込む)
 	wp_enqueue_style(
 		'myportfolio-component',
-		get_template_directory_uri() . '/css/component.css',
+		$theme_uri . '/css/component.css',
 		array( 'myportfolio-style' ),
-		wp_get_theme()->get( 'Version' )
+		myportfolio_asset_version( '/css/component.css' )
 	);
 
 	// トップページ専用のスタイル(front-page.php表示時のみ読み込む)
 	if ( is_front_page() ) {
 		wp_enqueue_style(
 			'myportfolio-front-page',
-			get_template_directory_uri() . '/css/front-page.css',
+			$theme_uri . '/css/front-page.css',
 			array( 'myportfolio-component' ),
-			wp_get_theme()->get( 'Version' )
+			myportfolio_asset_version( '/css/front-page.css' )
 		);
 	}
 
@@ -45,9 +54,9 @@ function myportfolio_enqueue_styles() {
 	if ( is_page() ) {
 		wp_enqueue_style(
 			'myportfolio-page',
-			get_template_directory_uri() . '/css/page.css',
+			$theme_uri . '/css/page.css',
 			array( 'myportfolio-component' ),
-			wp_get_theme()->get( 'Version' )
+			myportfolio_asset_version( '/css/page.css' )
 		);
 	}
 
@@ -55,9 +64,9 @@ function myportfolio_enqueue_styles() {
 	if ( is_single() ) {
 		wp_enqueue_style(
 			'myportfolio-single',
-			get_template_directory_uri() . '/css/single.css',
+			$theme_uri . '/css/single.css',
 			array( 'myportfolio-component' ),
-			wp_get_theme()->get( 'Version' )
+			myportfolio_asset_version( '/css/single.css' )
 		);
 	}
 
@@ -65,9 +74,9 @@ function myportfolio_enqueue_styles() {
 	if ( is_post_type_archive( 'works' ) || is_tax( 'works_category' ) ) {
 		wp_enqueue_style(
 			'myportfolio-archive-works',
-			get_template_directory_uri() . '/css/archive-works.css',
+			$theme_uri . '/css/archive-works.css',
 			array( 'myportfolio-component' ),
-			wp_get_theme()->get( 'Version' )
+			myportfolio_asset_version( '/css/archive-works.css' )
 		);
 	}
 }
@@ -260,7 +269,7 @@ function myportfolio_enqueue_mv_slider() {
 			'myportfolio-mv-slider',
 			get_template_directory_uri() . '/js/mv-slider.js',
 			array( 'swiper-bundle' ),
-			wp_get_theme()->get( 'Version' ),
+			myportfolio_asset_version( '/js/mv-slider.js' ),
 			true
 		);
 	}
@@ -277,7 +286,7 @@ function myportfolio_enqueue_works_track() {
 			'myportfolio-works-track',
 			get_template_directory_uri() . '/js/works-track.js',
 			array(),
-			wp_get_theme()->get( 'Version' ),
+			myportfolio_asset_version( '/js/works-track.js' ),
 			true
 		);
 	}
@@ -293,7 +302,7 @@ function myportfolio_enqueue_common_js() {
 		'myportfolio-common',
 		get_template_directory_uri() . '/js/common.js',
 		array(),
-		wp_get_theme()->get( 'Version' ),
+		myportfolio_asset_version( '/js/common.js' ),
 		true
 	);
 }
@@ -309,7 +318,7 @@ function myportfolio_enqueue_works_modal() {
 			'myportfolio-works-modal',
 			get_template_directory_uri() . '/js/works-modal.js',
 			array(),
-			wp_get_theme()->get( 'Version' ),
+			myportfolio_asset_version( '/js/works-modal.js' ),
 			true
 		);
 	}

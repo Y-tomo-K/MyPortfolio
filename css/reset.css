@@ -18,6 +18,9 @@
 /* 3. 基準フォントサイズを16pxに固定(remでサイズ指定する際の基準値になる) */
 html {
 	font-size: 16px;
+	/* .reveal-left/.reveal-right等、画面外で横方向にtransformされた要素がページ全体の横スクロールを
+	   発生させてしまうのを防ぐ(該当要素が見えるようになるまでtranslateXがかかっているため) */
+	overflow-x: hidden;
 }
 
 body {
@@ -25,6 +28,7 @@ body {
 	line-height: 2;
 	/* 5. テキストの表示をなめらかにする */
 	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
 }
 
 /* 6. 画像・動画などのメディア要素をレスポンシブ対応にする */
