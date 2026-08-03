@@ -3,3 +3,108 @@
   page.php(固定ページ)で共通して使うスタイルをまとめるファイル。
   About・Contactなど、固定ページ全般に適用したいレイアウト・見出し装飾などをここに書く。
 */
+
+/* ===== 確認画面(page-confirm.php)/完了画面(page-thanks.php) ここから ===== */
+/* chiburutechpro.com/contact/の確認画面デザインを参考に実装。不要になった場合はこのブロックを削除すればOK */
+.page-confirm h1,
+.page-thanks h1 {
+	text-align: center;
+	position: relative;
+	padding-bottom: 20px;
+	margin-bottom: 30px;
+}
+
+.page-confirm h1::after,
+.page-thanks h1::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 60px;
+	height: 3px;
+	background-color: #000;
+}
+
+.page-confirm .entry-content > p {
+	text-align: center;
+}
+
+.thanks-message {
+	text-align: center;
+	line-height: 1.8;
+}
+
+/* 確認画面のテーブル(枠線を消し、行の下線だけ残す) */
+.contact_table.confirm_table tr th,
+.contact_table.confirm_table tr td {
+	font-size: 1.2rem;
+	border: none;
+}
+
+.contact_table.confirm_table tr {
+	border-bottom: 1px solid #b3b3b3;
+}
+
+.contact_table.confirm_table tr:last-child {
+	border-bottom: none;
+}
+
+/* 「修正する」「送信する」ボタンを横並びに */
+.confirm_btns {
+	display: flex;
+	gap: 20px;
+	max-width: 900px;
+	margin: 40px auto 0;
+}
+
+.confirm_btns .wpcf7-form-control {
+	flex: 1;
+	width: auto;
+	max-width: none;
+	margin: 0;
+}
+
+.wpcf7-previous {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	box-sizing: border-box;
+	padding: 22px 40px;
+	background-color: #000;
+	color: #fff;
+	border: 2px solid #000;
+	border-radius: 2px;
+	font-size: 1.1rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: 0.3s ease;
+}
+
+.wpcf7-previous::before {
+	content: "←";
+}
+
+.wpcf7-previous:hover {
+	background-color: #fff;
+	color: #000;
+}
+
+.confirm_btns .wpcf7-submit {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+}
+
+.confirm_btns .wpcf7-submit::after {
+	content: "→";
+}
+
+@media (max-width: 767px) {
+	.confirm_btns {
+		flex-direction: column;
+	}
+}
+/* ===== 確認画面/完了画面 ここまで ===== */
