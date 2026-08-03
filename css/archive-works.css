@@ -7,6 +7,19 @@
 /* このCSSは/works/・/works-category/〜の両方で読み込まれる */
 h1 {
   margin-bottom: 50px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+/* 見出しの下に短い線を引き、見出しだと一目で分かるようにする(front-titleと同じデザイン) */
+h1::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background-color: #3f955b;
 }
 
 /* ===== Works一覧カード ここから ===== */
